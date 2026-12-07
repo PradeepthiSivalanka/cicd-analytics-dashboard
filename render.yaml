@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cicd-analytics-dashboard
+    runtime: docker
+    plan: starter
+    healthCheckPath: /_stcore/health
+    disk:
+      name: dashboard-data
+      mountPath: /app/database
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /app/database/cicd_dashboard.db
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_OWNER
+        sync: false
+      - key: GITHUB_REPO
+        sync: false
